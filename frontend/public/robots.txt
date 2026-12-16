@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sakthivel-palanisamy.vercel.app/sitemap.xml

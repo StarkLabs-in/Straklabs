@@ -8,6 +8,14 @@ const server = await preview({ root: 'frontend', preview: { port: 0 } });
 const url = server.resolvedUrls.local[0];
 const browser = await chromium.launch({ channel: 'chrome' });
 try {
+    const staticPage = await browser.newPage({ javaScriptEnabled: false, reducedMotion: 'reduce' });
+    await staticPage.goto(url);
+    assert.ok(await staticPage.locator('#name').isVisible());
+    assert.ok(await staticPage.locator('#work details').count() > 0);
+    assert.ok(await staticPage.locator('#experience').isVisible());
+    assert.equal(await staticPage.locator('a[download]').getAttribute('href'), '/resume.pdf');
+    await staticPage.close();
+
     for (const width of [390, 1440]) {
         const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
         const errors = [];
