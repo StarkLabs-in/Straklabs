@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { FiGithub, FiLinkedin, FiMenu, FiX } from 'react-icons/fi';
+import { FiLinkedin, FiMenu, FiX } from 'react-icons/fi';
 import { contact, navigation } from '../profile';
 
 const Header: React.FC = () => {
@@ -51,7 +51,6 @@ const Header: React.FC = () => {
                     ))}
                 </nav>
                 <div className="socials">
-                    <a href={contact.github} target="_blank" rel="noreferrer" aria-label="Portfolio source on GitHub"><FiGithub /></a>
                     <a href={contact.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn profile"><FiLinkedin /></a>
                 </div>
             </div>
