@@ -1,7 +1,7 @@
 import React from 'react';
 import {
     FiArrowUp, FiArrowUpRight, FiBookOpen, FiChevronDown, FiCode, FiCpu, FiDownload,
-    FiGithub, FiLayers, FiLinkedin, FiMail, FiMapPin, FiMonitor, FiShield, FiTerminal, FiAward,
+    FiLayers, FiLinkedin, FiMail, FiMapPin, FiMonitor, FiShield, FiTerminal, FiAward,
 } from 'react-icons/fi';
 import { awards, contact, jobs, projects, skills } from '../profile';
 
@@ -145,7 +145,6 @@ const Contact: React.FC = () => (
                 <div className="contact-links">
                     <a href={contact.resume} target="_blank" rel="noreferrer">View résumé <FiArrowUpRight /></a>
                     <a href={contact.linkedin} target="_blank" rel="noreferrer"><FiLinkedin /> LinkedIn</a>
-                    <a href={contact.github} target="_blank" rel="noreferrer"><FiGithub /> Portfolio source</a>
                 </div>
             </div>
             <div className="end">

@@ -1,7 +1,6 @@
 export const contact = {
     email: 'sakthikgm2211@gmail.com',
     linkedin: 'https://in.linkedin.com/in/sakthivel-palanisamy-382a64176',
-    github: 'https://github.com/StarkLabs-in/Straklabs',
     resume: '/resume.pdf',
 };
 
