@@ -1,198 +1,173 @@
 import React from 'react';
-import useInView from '../hooks/useInView';
 import {
-    FaNodeJs, FaReact, FaAngular, FaDocker, FaAws, FaPython,
-    FaLinux, FaGitAlt, FaShieldAlt, FaTerminal,
-    FaNetworkWired, FaCode, FaRobot
-} from 'react-icons/fa';
-import {
-    SiFastapi, SiKubernetes, SiGithubactions, SiMicrosoftazure,
-    SiSelenium, SiPlaywright, SiPytest, SiApachejmeter, SiOwasp,
-    SiCmake, SiMysql, SiMongodb, SiTypescript, SiCplusplus,
-    SiGo, SiPytorch, SiTensorflow, SiElasticsearch,
-    SiGnubash
-} from 'react-icons/si';
+    FiArrowUp, FiArrowUpRight, FiBookOpen, FiChevronDown, FiCode, FiCpu, FiDownload,
+    FiGithub, FiLayers, FiLinkedin, FiMail, FiMapPin, FiMonitor, FiShield, FiTerminal, FiAward,
+} from 'react-icons/fi';
+import { awards, contact, jobs, projects, skills } from '../profile';
 
-// Icon mapping helper
-const getSkillIcon = (skill: string) => {
-    const lower = skill.toLowerCase();
-    if (lower.includes('node')) return <FaNodeJs />;
-    if (lower.includes('react')) return <FaReact />;
-    if (lower.includes('angular')) return <FaAngular />;
-    if (lower.includes('fastapi')) return <SiFastapi />;
-    if (lower.includes('docker')) return <FaDocker />;
-    if (lower.includes('kubernetes')) return <SiKubernetes />;
-    if (lower.includes('github actions')) return <SiGithubactions />;
-    if (lower.includes('azure')) return <SiMicrosoftazure />;
-    if (lower.includes('aws')) return <FaAws />;
-    if (lower.includes('selenium')) return <SiSelenium />;
-    if (lower.includes('playwright')) return <SiPlaywright />;
-    if (lower.includes('pytest')) return <SiPytest />;
-    if (lower.includes('jmeter')) return <SiApachejmeter />;
-    if (lower.includes('owasp')) return <SiOwasp />;
-    if (lower.includes('cmake')) return <SiCmake />;
-    if (lower.includes('mysql')) return <SiMysql />;
-    if (lower.includes('mongo')) return <SiMongodb />;
-    if (lower.includes('linux')) return <FaLinux />;
-    if (lower.includes('shell') || lower.includes('bash')) return <SiGnubash />;
-    if (lower.includes('typescript')) return <SiTypescript />;
-    if (lower.includes('python')) return <FaPython />;
-    if (lower.includes('c++')) return <SiCplusplus />;
-    if (lower.includes('golang') || lower.includes('go')) return <SiGo />;
-    if (lower.includes('git')) return <FaGitAlt />;
-    if (lower.includes('pytorch')) return <SiPytorch />;
-    if (lower.includes('tensorflow')) return <SiTensorflow />;
-    if (lower.includes('elk') || lower.includes('elastic')) return <SiElasticsearch />;
-    if (lower.includes('network') || lower.includes('istio')) return <FaNetworkWired />;
-    if (lower.includes('security') || lower.includes('sast') || lower.includes('dast')) return <FaShieldAlt />;
-    if (lower.includes('terminal')) return <FaTerminal />;
-    if (lower.includes('ai') || lower.includes('deep learning')) return <FaRobot />;
+const metrics = [
+    ['6', '+', 'Years at Sony'],
+    ['10', '', 'Microservices secured'],
+    ['4,000', '+', 'API tests automated'],
+    ['~$1K', '', 'Saved on audit work'],
+];
+const skillIcons = [FiLayers, FiShield, FiTerminal, FiCode, FiMonitor, FiCpu];
 
-    return <FaCode />; // Default icon
-};
-
-const ExperienceEntry: React.FC<{
-    title: string;
-    bullets: string[];
-    years?: string;
-    location?: string;
-}> = ({ title, bullets, years, location }) => {
-    const [ref, inView] = useInView<HTMLDivElement>();
-    return (
-        <div ref={ref} className={`exp-entry ${inView ? 'in-view' : ''}`}>
-            <div className="exp-header">
-                <h3>{title}</h3>
-                <div className="meta">{years} • {location}</div>
+const Hero: React.FC = () => (
+    <section id="about" aria-labelledby="name">
+        <div className="hero">
+            <div className="skyline" aria-hidden="true"><img src="/stark-tower.webp" alt="" width="1536" height="1024" /></div>
+            <div className="wrap intro">
+                <p className="discipline">DevSecOps <span>/</span> Platform security</p>
+                <h1 id="name">Sakthivel<br />Palanisamy<span>.</span></h1>
+                <p className="position">Senior Software Engineer <span>at</span> Sony India Software Centre</p>
+                <p className="lede">I secure Kubernetes services, automate releases and build AI tools that help engineers find and fix vulnerabilities.</p>
+                <p className="location"><FiMapPin /> Bengaluru, India</p>
+                <div className="actions">
+                    <a className="button primary" href={contact.resume} download="Sakthivel_Palanisamy_DevSecOps.pdf"><FiDownload /> Download résumé</a>
+                    <a className="button secondary" href="#contact">Get in touch <FiArrowUpRight /></a>
+                </div>
+                <span className="tower-caption"><i /> Stark Tower</span>
             </div>
-            <ul>
-                {bullets.map((b, i) => (
-                    <li key={i}>{b}</li>
-                ))}
-            </ul>
         </div>
-    );
-};
-
-const Home: React.FC = () => {
-    const [heroRef, heroInView] = useInView<HTMLDivElement>();
-
-    const experience = [
-        {
-            title: 'Senior DevSecOps Engineer',
-            years: '2023',
-            location: 'Bangalore',
-            bullets: [
-                'Designed and applied secure CI/CD pipelines for cloud-native applications.',
-                'Integrated security tools like OWASP ZAP, grype, osv-scanner, Sigstore Cosign, and Restler into CI/CD workflows.',
-                'Managed Kubernetes clusters, enforced security policies using OPA/Gatekeeper, and implemented Istio service mesh for improving network management and security.',
-                'Automated workflow to scan, detect, and triage the vulnerabilities using external datasources like NVD and First.org.',
-                'Created an MCP client (TypeScript) for LLM models to communicate with MCP servers like cve_search and cve_scanner.'
-            ]
-        },
-        {
-            title: 'Full stack developer',
-            years: '2021 – 2023',
-            location: 'Bangalore',
-            bullets: [
-                'Developed RESTful APIs for scalable microservice applications.',
-                'Built and optimized microservices using ExpressJS.',
-                'Deployed and monitored applications on Kubernetes with FluxCD GitOps.',
-                'Enforced authentication and authorization mechanisms using JWT and OAuth.'
-            ]
-        },
-        {
-            title: 'Automation Tester',
-            years: '2020 – 2021',
-            location: 'Bangalore',
-            bullets: [
-                'Designed and executed automated UI and API tests for web applications using Python and Shell.',
-                'Developed test frameworks using Selenium, Playwright, JMeter, and Pytest.',
-                'Automated tests in CI/CD pipelines, improving release efficiency.'
-            ]
-        },
-        {
-            title: 'AI/ML Engineer',
-            years: '2020',
-            location: 'Bangalore',
-            bullets: [
-                'Utilized and reworked the darknet model to find abnormal activities and reduced storage of empty footage.',
-                'Supported face detection model development and training.',
-                'Submitted PoCs for theft protection using darknet and OpenCV.'
-            ]
-        }
-    ];
-
-    const skills = [
-        'TypeScript', 'Python', 'Golang', 'C++', 'Node.js', 'React', 'Angular',
-        'FastAPI', 'Docker', 'Kubernetes', 'FluxCD', 'GitHub Actions', 'Azure', 'AWS',
-        'Selenium', 'Playwright', 'JMeter', 'OWASP ZAP', 'Linux', 'Shell',
-        'MySQL', 'MongoDB', 'Istio', 'OPA/Gatekeeper', 'PyTorch', 'TensorFlow', 'ELK Stack'
-    ];
-
-    const [copied, setCopied] = React.useState<string | null>(null);
-    const handleCopy = async (skill: string) => {
-        try {
-            await navigator.clipboard.writeText(skill);
-            setCopied(skill);
-            setTimeout(() => setCopied(null), 1200);
-        } catch (e) {
-            // ignore
-        }
-    };
-
-    return (
-        <main className="container page-root">
-            <section id="about" ref={heroRef} className={`hero ${heroInView ? 'in-view' : ''}`}>
-                <div className="hero-inner">
-                    <h1>Senior DevSecops Engineer</h1>
-                    <p className="lead">
-                        Building resilient systems and secure CI/CD pipelines with the kind of precision  <i>Stark Lab</i> wishes it had.
-                        Genius. Billionaire. Playboy. Philanthropist. Well, at least the two of them.
-                    </p>
-                    <div className="meta-row">
-                        <span>📍 Stark Tower</span>
-                        <span className="sep">•</span>
-                        <span>⚡ Power Level: 9000+</span>
+        <div className="numbers">
+            <dl className="wrap stats">
+                {metrics.map(([value, suffix, label]) => (
+                    <div key={label}>
+                        <dt>{label}</dt>
+                        <dd>{value}<span>{suffix}</span></dd>
                     </div>
-                </div>
-            </section>
+                ))}
+            </dl>
+        </div>
+    </section>
+);
 
-            <section id="experience" className="section">
-                <h2 className="section-title">Experience</h2>
-                <div className="experience-grid">
-                    {experience.map((e, i) => (
-                        <ExperienceEntry key={i} title={e.title} bullets={e.bullets} years={e.years} location={e.location} />
+const Work: React.FC = () => (
+    <section className="wrap block" id="work" aria-labelledby="work-title">
+        <h2 id="work-title">Selected work</h2>
+        <div className="projects">
+            {projects.map(({ title, summary, detail, stack }, index) => (
+                <details key={title}>
+                    <summary>
+                        <span className="num" aria-hidden="true">0{index + 1}</span>
+                        <span className="project-name">{title}</span>
+                        <span className="synopsis">{summary}</span>
+                        <FiChevronDown aria-hidden="true" />
+                    </summary>
+                    <div className="project-body">
+                        <p>{detail}</p>
+                        <p className="stack">{stack}</p>
+                    </div>
+                </details>
+            ))}
+        </div>
+    </section>
+);
+
+const Experience: React.FC = () => (
+    <section className="panel" id="experience" aria-labelledby="experience-title">
+        <div className="wrap block">
+            <h2 id="experience-title">Experience</h2>
+            <ol className="timeline">
+                {jobs.map(({ role, employer, dates, points, city }) => (
+                    <li key={dates}>
+                        <p className="dates">{dates}</p>
+                        <div className="job">
+                            <h3>{role}</h3>
+                            <p className="employer">{employer} <span>·</span> {city}</p>
+                            <ul>{points.map(point => <li key={point}>{point}</li>)}</ul>
+                        </div>
+                    </li>
+                ))}
+            </ol>
+        </div>
+    </section>
+);
+
+const Skills: React.FC = () => (
+    <section className="wrap block" id="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title">Technical skills</h2>
+        <div className="skill-grid">
+            {skills.map(([group, items], index) => {
+                const Icon = skillIcons[index];
+                return (
+                    <div key={group}>
+                        <h3><Icon aria-hidden="true" />{group}</h3>
+                        <p>{items}</p>
+                    </div>
+                );
+            })}
+        </div>
+    </section>
+);
+
+const Background: React.FC = () => (
+    <section id="background" className="panel" aria-label="Education and awards">
+        <div className="wrap block background">
+            <div>
+                <h2><FiBookOpen /> Education</h2>
+                <div className="education">
+                    <p className="dates">2026 – 2028 (expected)</p>
+                    <h3>BITS Pilani</h3>
+                    <p>Master’s in Artificial Intelligence and Machine Learning</p>
+                </div>
+                <div className="education">
+                    <p className="dates">2016 – 2020</p>
+                    <h3>V.S.B. Engineering College, Karur</h3>
+                    <p>B.E. in Computer Science and Engineering</p>
+                </div>
+            </div>
+            <div>
+                <h2><FiAward /> Awards</h2>
+                <dl className="awards">
+                    {awards.map(([year, ...recognition]) => (
+                        <div key={year}>
+                            <dt className="dates">{year}</dt>
+                            <dd>{recognition.map(award => <p key={award}>{award}</p>)}</dd>
+                        </div>
                     ))}
-                </div>
-            </section>
+                </dl>
+            </div>
+        </div>
+    </section>
+);
 
-            <section id="skills" className="section">
-                <h2 className="section-title">Skills</h2>
-                <div className="skills-grid">
-                    {skills.map((s) => (
-                        <button key={s} type="button" className="skill-badge" onClick={() => handleCopy(s)}>
-                            <span className="skill-icon">{getSkillIcon(s)}</span>
-                            {s}
-                            {copied === s && <span className="copied">Copied</span>}
-                        </button>
-                    ))}
+const Contact: React.FC = () => (
+    <footer id="contact">
+        <div className="wrap">
+            <div className="connect">
+                <div>
+                    <h2>Get in touch</h2>
+                    <p>For DevSecOps, platform security and full stack roles.</p>
+                    <a className="email" href={'mailto:' + contact.email}><FiMail />{contact.email}</a>
                 </div>
-            </section>
+                <div className="contact-links">
+                    <a href={contact.resume} target="_blank" rel="noreferrer">View résumé <FiArrowUpRight /></a>
+                    <a href={contact.linkedin} target="_blank" rel="noreferrer"><FiLinkedin /> LinkedIn</a>
+                    <a href={contact.github} target="_blank" rel="noreferrer"><FiGithub /> Portfolio source</a>
+                </div>
+            </div>
+            <div className="end">
+                <span>© {new Date().getFullYear()} Sakthivel Palanisamy</span>
+                <span className="tribute"><img src="/reactor.svg" width="20" height="20" alt="" />Inspired by Tony Stark</span>
+                <a href="#about">Back to top <FiArrowUp /></a>
+            </div>
+        </div>
+    </footer>
+);
 
-            <section id="contact" className="section contact">
-                <h2 className="section-title">Contact</h2>
-                <p>Let's build something amazing together. Reach out for opportunities, collaborations, or just to connect!</p>
-                <p>
-                    📧 Email: <a href="mailto:sakthikgm2211@gmail.com">sakthikgm2211@gmail.com</a>
-                </p>
-                <p>
-                    💼 LinkedIn: <a href="https://in.linkedin.com/in/sakthivel-palanisamy-382a64176" target="_blank" rel="noreferrer">
-                        linkedin.com/in/sakthivel-palanisamy-382a64176
-                    </a>
-                </p>
-            </section>
+const Home: React.FC = () => (
+    <>
+        <main>
+            <Hero />
+            <Work />
+            <Experience />
+            <Skills />
+            <Background />
         </main>
-    );
-};
+        <Contact />
+    </>
+);
 
 export default Home;
