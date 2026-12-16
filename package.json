@@ -1,19 +1,17 @@
 {
   "name": "portfolio-template",
   "version": "1.0.0",
-  "description": "A portfolio template project with a Node.js backend and a React.js frontend.",
-  "main": "index.js",
+  "private": true,
   "scripts": {
-    "start": "concurrently \"npm run start --prefix backend\" \"npm run start --prefix frontend\"",
-    "build": "concurrently \"npm run build --prefix backend\" \"npm run build --prefix frontend\"",
-    "test": "concurrently \"npm run test --prefix backend\" \"npm run test --prefix frontend\""
-  },
-  "dependencies": {
-    "concurrently": "^6.0.0"
+    "start": "concurrently --kill-others-on-fail \"npm start --prefix backend\" \"npm start --prefix frontend\"",
+    "build": "npm run build --prefix backend && npm run build --prefix frontend",
+    "test": "npm test --prefix backend && npm test --prefix frontend",
+    "audit:all": "npm audit && npm audit --prefix frontend && npm audit --prefix backend",
+    "test:browser": "node frontend/test/browser.mjs"
   },
   "devDependencies": {
-    "typescript": "^4.0.0"
+    "concurrently": "9.2.5",
+    "playwright-core": "1.66.0"
   },
-  "author": "",
   "license": "ISC"
 }

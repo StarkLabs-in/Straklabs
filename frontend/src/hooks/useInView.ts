@@ -1,6 +1,6 @@
 import { useEffect, useRef, RefObject, useState } from 'react';
 
-export function useInView<T extends HTMLElement>(): [RefObject<T>, boolean] {
+export function useInView<T extends HTMLElement>(): [RefObject<T | null>, boolean] {
   const ref = useRef<T | null>(null);
   const [inView, setInView] = useState(false);
 
@@ -24,7 +24,7 @@ export function useInView<T extends HTMLElement>(): [RefObject<T>, boolean] {
     return () => obs.disconnect();
   }, [ref]);
 
-  return [ref as RefObject<T>, inView];
+  return [ref, inView];
 }
 
 export default useInView;
