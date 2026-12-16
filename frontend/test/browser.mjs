@@ -12,6 +12,11 @@ try {
         const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
         const errors = [];
         page.on('pageerror', error => errors.push(error.message));
+        page.on('request', request => {
+            if (['fetch', 'xhr', 'eventsource'].includes(request.resourceType())) {
+                errors.push('Unexpected API request to ' + request.url());
+            }
+        });
         page.on('console', message => {
             if (message.type() === 'error') errors.push(message.text());
         });

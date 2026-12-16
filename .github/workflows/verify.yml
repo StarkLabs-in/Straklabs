@@ -25,7 +25,6 @@ jobs:
         run: |
           npm ci --ignore-scripts
           npm ci --prefix frontend --ignore-scripts
-          npm ci --prefix backend --ignore-scripts
       - run: npm run audit:all
       - run: npm run build
       - run: npm test
