@@ -31,7 +31,11 @@ test('production HTML uses external local assets and omits source maps', () => {
     assert.doesNotMatch(html, /<style\b|\sstyle=|\son\w+=/i);
     const scripts = html.match(/<script\b[^>]*>/gi) ?? [];
     assert.ok(scripts.length);
-    for (const tag of scripts) assert.match(tag, /src="\/assets\/[\w-]+\.js"/);
+    assert.ok(scripts.some(tag => tag.includes('type="module"')));
+    for (const tag of scripts) {
+        if (tag === '<script type="application/ld+json">') continue;
+        assert.match(tag, /src="\/assets\/[\w-]+\.js"/);
+    }
     assert.ok(!readdirSync(dir, { recursive: true }).some(file => file.endsWith('.map')));
 });
 
@@ -44,4 +48,32 @@ test('public résumé matches the release, retains email and has no telephone li
     const headers = headersFor('/resume.pdf');
     assert.match(headers['x-robots-tag'], /noindex/);
     assert.match(headers['cache-control'], /no-store/);
+});
+
+test('crawlers receive full portfolio HTML and a matching public profile', () => {
+    const read = file => readFileSync(config.outputDirectory + '/' + file, 'utf8');
+    const html = read('index.html');
+    const url = 'https://sakthivel-palanisamy.vercel.app/';
+    assert.ok(html.includes('rel="canonical" href="' + url + '"'));
+    assert.doesNotMatch(html, /noindex|tel:/i);
+    assert.equal(html.match(/<h1\b/g)?.length, 1);
+    for (const id of ['about', 'work', 'experience', 'skills', 'background', 'contact']) {
+        assert.ok(html.includes('id="' + id + '"'));
+    }
+    const entries = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)];
+    assert.equal(entries.length, 1);
+    const data = JSON.parse(entries[0][1]);
+    assert.equal(data['@type'], 'ProfilePage');
+    assert.equal(data.url, url);
+    assert.equal(data.mainEntity['@type'], 'Person');
+    assert.equal(data.mainEntity.name, 'Sakthivel Palanisamy');
+    assert.equal(data.mainEntity.telephone, undefined);
+    const body = html.split('<body>')[1];
+    assert.ok(body.includes(data.mainEntity.worksFor.name));
+    assert.ok(body.includes(data.mainEntity.sameAs[0]));
+    assert.ok(read('robots.txt').includes('Sitemap: ' + url + 'sitemap.xml'));
+    assert.match(read('robots.txt'), /^Allow: \/$/m);
+    const sitemap = read('sitemap.xml');
+    assert.ok(sitemap.includes('<loc>' + url + '</loc>'));
+    assert.doesNotMatch(sitemap, /resume\.pdf/);
 });
