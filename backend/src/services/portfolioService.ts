@@ -1,16 +1,15 @@
 import { Project } from '../models/project';
 
 export class PortfolioService {
-    private projects: Project[] = [];
+    private readonly projects = new Map<string, Project>();
 
-    // Return a promise to match controller 'await' usage
-    public async fetchProjects(): Promise<Project[]> {
-        return this.projects;
+    public fetchProjects(): Project[] {
+        return Array.from(this.projects.values());
     }
 
-    // Add project and return the created project
-    public async addProject(project: Project): Promise<Project> {
-        this.projects.push(project);
-        return project;
+    public addProject(project: Project): boolean {
+        if (this.projects.size >= 250 || this.projects.has(project.id)) return false;
+        this.projects.set(project.id, project);
+        return true;
     }
 }

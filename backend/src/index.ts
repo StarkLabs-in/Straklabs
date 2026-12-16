@@ -1,15 +1,7 @@
-import express from 'express';
-import bodyParser from 'body-parser';
-import { setPortfolioRoutes } from './routes/portfolioRoutes';
+import { createApp } from './app';
 
-const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(bodyParser.json());
-app.use(bodyParser.urlencoded({ extended: true }));
-
-setPortfolioRoutes(app);
-
-app.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}`);
+createApp(process.env.PORTFOLIO_WRITE_TOKEN).listen(Number(PORT), '127.0.0.1', () => {
+    console.log(`Portfolio API listening on http://127.0.0.1:${PORT}`);
 });
