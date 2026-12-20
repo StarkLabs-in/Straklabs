@@ -29,7 +29,7 @@ try {
             worksFor: { '@type': 'Organization', name: jobs[0].employer },
             workLocation: { '@type': 'City', name: jobs[0].city },
             alumniOf: { '@type': 'CollegeOrUniversity', name: 'V.S.B. Engineering College, Karur' },
-            knowsAbout: ['DevSecOps', 'Kubernetes security', 'CI/CD', 'Vulnerability management', 'GitOps'],
+            knowsAbout: ['DevSecOps', 'Kubernetes security', 'Public key infrastructure (PKI)', 'Microsoft Azure', 'AWS', 'Istio', 'Open Policy Agent', 'CI/CD', 'Vulnerability management', 'GitOps'],
         },
     };
     const data = JSON.stringify(profile).replaceAll('<', '\\u003c');

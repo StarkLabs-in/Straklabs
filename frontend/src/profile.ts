@@ -1,6 +1,6 @@
 export const contact = {
     email: 'sakthikgm2211@gmail.com',
-    linkedin: 'https://in.linkedin.com/in/sakthivel-palanisamy-382a64176',
+    linkedin: 'https://www.linkedin.com/in/sakthivel-palanisamy-382a64176/',
     resume: '/resume.pdf',
 };
 
@@ -15,10 +15,16 @@ export const navigation = [
 
 export const projects = [
     {
+        title: 'TLS certificates for IoT devices',
+        summary: 'The platform I work on has issued an estimated 300,000 certificates since launch to help IoT devices connect securely to servers.',
+        detail: 'I have spent five years working on public key infrastructure (PKI). Clients choose certificate settings and request a certificate for each device. I maintain issuance, registration, renewal and revocation through a Node.js service running on Azure Kubernetes Service (AKS) that calls AWS certificate services.',
+        stack: 'Azure AKS, AWS Certificate Manager, AWS Private CA, TypeScript, Node.js',
+    },
+    {
         title: 'Authorization across 10 microservices',
-        summary: 'I built the authorization layer and configured how services communicate on Kubernetes.',
-        detail: 'I configured Istio sidecars to manage traffic between services and used Authservice and Open Policy Agent (OPA) for authorization. I also enforced admission policies with Gatekeeper to prevent insecure workloads from being deployed.',
-        stack: 'Kubernetes, Istio, Authservice, OPA, Gatekeeper',
+        summary: 'I built a shared service that checks who can access each API and which resources belong to their tenant.',
+        detail: 'Istio routes authorization checks from Envoy sidecars to Authservice, the TypeScript service I built. It validates tokens from Okta and uses the Rego policies I wrote for Open Policy Agent (OPA) to check roles and resource ownership. I also secured service traffic with mutual TLS (mTLS) and automated rotation of 24-hour workload certificates.',
+        stack: 'Istio, Envoy, Okta OIDC, JWT, OPA, Rego',
     },
     {
         title: 'Weekly security updates and release checks',
@@ -47,9 +53,11 @@ export const jobs = [
         city: 'Bengaluru',
         dates: 'Jun 2023 – Present',
         points: [
-            'I manage traffic and access control across 10 Kubernetes microservices using Istio, Authservice and OPA.',
-            'My GitHub Actions workflows check every push for vulnerabilities. They run static analysis, scan dependencies and containers, and test running applications with OWASP ZAP. I also implemented image signing and verification with Sigstore Cosign.',
-            'I automated vulnerability triage using data from NVD and FIRST, built MCP integrations for developer tools and developed a dashboard in React.',
+            'I manage workloads across three AKS clusters and eight environments. I provision application resources and coordinate shared infrastructure changes with the platform team.',
+            'I configure autoscaling, resource quotas and health probes. I use Cilium to restrict network traffic and OPA Gatekeeper to block insecure deployments.',
+            'On call, I investigate failed access checks, certificate trust errors and Envoy routing failures, identify root causes and deploy hotfixes.',
+            'I added static analysis, dependency checks and container scans to every push. I integrated OWASP ZAP and RESTler into CI/CD and implemented image signing and verification with Sigstore Cosign.',
+            'I automated vulnerability triage using NVD and FIRST data, built MCP integrations for developers and created a React dashboard.',
         ],
     },
     {
@@ -73,12 +81,12 @@ export const jobs = [
 ];
 
 export const skills = [
-    ['Platform engineering', 'Kubernetes, Docker, Istio, Cilium, GitOps, FluxCD, GitHub Actions, AWS, Azure, Linux, ELK Stack'],
-    ['Security', 'Authservice, OPA, Rego, Gatekeeper, SAST, DAST, OWASP ZAP, Syft, Grype, Trivy, OSV-Scanner, Sigstore Cosign'],
-    ['Languages & build tools', 'TypeScript, Python, Go, C++, SQL, Shell, Git, Make, CMake, Bazel'],
-    ['Full stack development', 'React, Angular, Node.js, Express, FastAPI, MySQL, MongoDB'],
-    ['Testing & automation', 'Apache JMeter, Playwright, Selenium, pytest, RESTler'],
-    ['AI & machine learning', 'MCP, FastMCP, LangGraph, Agent2Agent, PyTorch, TensorFlow, OpenCV, Darknet'],
+    ['Cloud infrastructure', 'Azure AKS, ACR, Key Vault, Defender for Cloud, Private Link, AWS IAM, KMS, Secrets Manager, EC2, S3, CloudFormation'],
+    ['Identity & PKI', 'AWS Certificate Manager, AWS Private CA, cert-manager, mTLS, Okta, OAuth 2.0, OIDC, JWT, OPA, Rego'],
+    ['Kubernetes & delivery', 'Kubernetes, Linux, Docker, Helm, Kustomize, Istio, Envoy, Cilium, Gatekeeper, GitOps, FluxCD, GitHub Actions'],
+    ['Engineering & testing', 'TypeScript, Node.js, Python, Go, Shell, React, SQL, MySQL, MongoDB, Apache JMeter, Playwright, Selenium, pytest'],
+    ['Observability & response', 'Datadog, Azure Data Explorer, KQL, CloudWatch, CloudTrail, ELK Stack, security orchestration, automation and response (SOAR)'],
+    ['Security automation & AI', 'SAST, DAST, OWASP ZAP, RESTler, Syft, Grype, Trivy, OSV-Scanner, Sigstore Cosign, MCP, FastMCP, LangGraph, Agent2Agent'],
 ];
 
 export const awards = [
