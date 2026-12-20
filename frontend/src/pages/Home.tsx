@@ -18,10 +18,10 @@ const Hero: React.FC = () => (
         <div className="hero">
             <div className="skyline" aria-hidden="true"><img src="/stark-tower.webp" alt="" width="1536" height="1024" /></div>
             <div className="wrap intro">
-                <p className="discipline">DevSecOps <span>/</span> Platform security</p>
+                <p className="discipline">DevSecOps <span>/</span> Cloud security</p>
                 <h1 id="name">Sakthivel<br />Palanisamy<span>.</span></h1>
                 <p className="position">Senior Software Engineer <span>at</span> Sony India Software Centre</p>
-                <p className="lede">I secure Kubernetes services, automate releases and build AI tools that help engineers find and fix vulnerabilities.</p>
+                <p className="lede">I secure Kubernetes services on Azure and manage IoT certificates with AWS. I also automate vulnerability fixes and release checks.</p>
                 <p className="location"><FiMapPin /> Bengaluru, India</p>
                 <div className="actions">
                     <a className="button primary" href={contact.resume} download="Sakthivel_Palanisamy_DevSecOps.pdf"><FiDownload /> Download résumé</a>
@@ -139,7 +139,7 @@ const Contact: React.FC = () => (
             <div className="connect">
                 <div>
                     <h2>Get in touch</h2>
-                    <p>For DevSecOps, platform security and full stack roles.</p>
+                    <p>For senior DevSecOps, cloud security and platform engineering roles.</p>
                     <a className="email" href={'mailto:' + contact.email}><FiMail />{contact.email}</a>
                 </div>
                 <div className="contact-links">
